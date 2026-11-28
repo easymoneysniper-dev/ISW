@@ -3,6 +3,7 @@
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { conflicto } = require("../utils/errores");
+const auditoria = require("./auditoria.service");
 
 // Todos los auspiciadores, por nombre (para elegirlos al registrar un acuerdo).
 function listar() {
@@ -22,15 +23,13 @@ async function registrar(datos, usuarioId = null) {
   const auspiciador = await prisma.auspiciador.create({ data: datos });
 
   // Deja el cambio anotado en el registro de cambios.
-  await prisma.registroCambio.create({
-    data: {
-      usuarioId,
-      modulo: "M4",
-      accion: "CREAR",
-      entidad: "Auspiciador",
-      entidadId: auspiciador.id,
-      detalle: `Auspiciador "${auspiciador.nombre}"`,
-    },
+  await auditoria.registrar(prisma, {
+    usuarioId,
+    modulo: "M4",
+    accion: "CREAR",
+    entidad: "Auspiciador",
+    entidadId: auspiciador.id,
+    detalle: `Auspiciador "${auspiciador.nombre}"`,
   });
 
   return auspiciador;

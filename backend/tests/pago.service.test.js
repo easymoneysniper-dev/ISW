@@ -1,4 +1,4 @@
-// Pruebas de las reglas de pagos (M4, requisito 4.1) sin base de datos.
+// Pruebas de las reglas de pagos sin base de datos.
 // Usan un doble de Prisma: un objeto falso que reemplaza a src/config/prisma.js.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -83,7 +83,7 @@ test("obtenerResumen: transmisión que no existe lanza 404", async () => {
   await rechazaCon(pagoService.obtenerResumen(99), 404, "Transmisión no encontrada");
 });
 
-test("contrato con M1: resumenPorTransmision sigue devolviendo null", async () => {
+test("resumenPorTransmision devuelve null si la transmisión no existe", async () => {
   prisma.transmision.findUnique = async () => null;
   assert.equal(await pagoService.resumenPorTransmision(99), null);
   assert.equal(await pagoService.adelantoRecibido(99), false);
