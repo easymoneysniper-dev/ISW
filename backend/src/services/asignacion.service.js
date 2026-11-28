@@ -1,4 +1,4 @@
-// Lógica de negocio para asignación, comisiones, reemplazos, retiros y asistencia (RF-12 a RF-16).
+// Lógica de negocio para asignación, comisiones, reemplazos, retiros y asistencia.
 const prisma = require("../config/prisma");
 const auditoria = require("./auditoria.service");
 const { noEncontrado, conflicto } = require("../utils/errores");
@@ -568,7 +568,7 @@ async function reemplazarTrabajador(asignacionOriginalId, datos, usuarioId) {
   return formatearAsignacion(nuevaAsignacion, original.transmision.precioCotizado);
 }
 
-// RF-15: Retiro de una asignación sin reemplazo conservando trazabilidad
+// Retiro de una asignación sin reemplazo conservando trazabilidad
 async function retirarTrabajador(asignacionId, motivo, usuarioId) {
   const asignacion = await prisma.asignacion.findUnique({
     where: { id: Number(asignacionId) },
@@ -611,7 +611,7 @@ async function retirarTrabajador(asignacionId, motivo, usuarioId) {
   return formatearAsignacion(retirada, asignacion.transmision.precioCotizado);
 }
 
-// RF-16: Registro de asistencia del trabajador asignado
+// Registro de asistencia del trabajador asignado
 async function registrarAsistencia(asignacionId, asistencia, usuarioId) {
   const asignacion = await prisma.asignacion.findUnique({
     where: { id: Number(asignacionId) },
@@ -653,7 +653,7 @@ async function registrarAsistencia(asignacionId, asistencia, usuarioId) {
   return formatearAsignacion(actualizada, asignacion.transmision.precioCotizado);
 }
 
-// RF-16: Registro de cámaras efectivamente utilizadas en la transmisión
+// Registro de cámaras efectivamente utilizadas en la transmisión
 async function actualizarCamarasUtilizadas(transmisionId, camarasUtilizadas, usuarioId) {
   const transmision = await prisma.transmision.findUnique({
     where: { id: Number(transmisionId) },
@@ -695,7 +695,7 @@ async function actualizarCamarasUtilizadas(transmisionId, camarasUtilizadas, usu
   return actualizada;
 }
 
-// Requisito 2.10: el Contador registra la fecha de pago de la comisión de un trabajador.
+// El Contador registra la fecha de pago de la comisión de un trabajador.
 // Solo si la transmisión está Rendida, el trabajador quedó asignado con asistencia confirmada,
 // tiene porcentaje definido y la comisión aún no se liquida.
 async function liquidarComision(asignacionId, fechaLiquidacion, usuarioId) {
@@ -717,7 +717,7 @@ async function liquidarComision(asignacionId, fechaLiquidacion, usuarioId) {
     throw conflicto("Solo se liquida la comisión de un trabajador asignado con asistencia confirmada");
   }
   if (asignacion.porcentajeComision === null) {
-    throw conflicto("La asignación no tiene porcentaje de comisión definido (Requisito 2.5)");
+    throw conflicto("La asignación no tiene porcentaje de comisión definido");
   }
   if (asignacion.fechaLiquidacion) throw conflicto("Esta comisión ya fue liquidada");
  
@@ -757,4 +757,5 @@ module.exports = {
   retirarTrabajador,
   registrarAsistencia,
   actualizarCamarasUtilizadas,
+  liquidarComision,
 };
