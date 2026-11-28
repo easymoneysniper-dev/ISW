@@ -1,6 +1,7 @@
-import test from 'node:test';
+// Pruebas del menú por módulos: qué ve cada rol y cómo se resuelven los enlaces. Se corren con: npm run test:run
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { modulos, modulosPermitidos, resolverRuta } from './modulos.js';
+import { modulos, modulosPermitidos, resolverRuta } from '../modulos.js';
 
 test('cada rol accede a sus módulos y los roles desconocidos a ninguno', () => {
   assert.equal(modulosPermitidos('DUENO').length, 4);
