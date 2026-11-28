@@ -1,4 +1,4 @@
-// Recibe el comprobante (foto o PDF) que se adjunta a un pago o a un gasto (M4, RF 4.1).
+// Recibe el comprobante (foto o PDF) que se adjunta a un pago o a un gasto.
 // Va en las rutas ANTES de validate(): multer lee el formulario, guarda el archivo y lo deja en req.file.
 const path = require("path");
 const fs = require("fs");

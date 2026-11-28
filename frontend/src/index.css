@@ -146,7 +146,7 @@ td small {
   white-space: nowrap;
 }
 
-/* El calendario de M1 solo usa la vista mensual. */
+/* El calendario de transmisiones solo usa la vista mensual. */
 .ant-picker-calendar-mode-switch {
   display: none;
 }

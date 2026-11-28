@@ -1,4 +1,4 @@
-// M3 · Rutas /api/equipos (RF 3.1 y 3.6). Registra el Jefe de Área Técnica; el Dueño consulta.
+// Rutas /api/equipos. Registra el Jefe de Área Técnica; el Dueño consulta.
 const { Router } = require("express");
 const { requireAuth, requireRol } = require("../middlewares/auth.middleware");
 const validate = require("../middlewares/validate.middleware");

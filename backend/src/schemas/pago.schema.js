@@ -1,4 +1,4 @@
-// Esquemas de validación con Zod para los pagos del cliente (requisito 4.1, MER final).
+// Esquemas de validación con Zod para los pagos del cliente.
 // Lo usa routes/pago.routes.js a través de validate.middleware.js.
 const { z } = require("zod");
 

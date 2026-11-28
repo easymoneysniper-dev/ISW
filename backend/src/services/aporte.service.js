@@ -3,6 +3,7 @@
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto, datosInvalidos } = require("../utils/errores");
+const auditoria = require("./auditoria.service");
 
 // Hoy a medianoche UTC, igual que se guardan las fechas sin hora.
 function inicioDeHoy() {
@@ -26,9 +27,7 @@ function formatear(aporte) {
 
 // Deja el cambio anotado en el registro de cambios.
 function registrarCambio(usuarioId, accion, entidadId, detalle) {
-  return prisma.registroCambio.create({
-    data: { usuarioId, modulo: "M4", accion, entidad: "Aporte", entidadId, detalle },
-  });
+  return auditoria.registrar(prisma, { usuarioId, modulo: "M4", accion, entidad: "Aporte", entidadId, detalle });
 }
 
 // Busca un aporte que todavía esté Comprometido (o Atrasado). Lanza 404 o 409 si no.

@@ -1,4 +1,4 @@
-// Pruebas de las reglas de gastos y rendición (M4, requisito 4.2) sin base de datos.
+// Pruebas de las reglas de gastos y rendición sin base de datos.
 // Usan un doble de Prisma: un objeto falso que reemplaza a src/config/prisma.js.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");

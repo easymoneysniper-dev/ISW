@@ -1,9 +1,10 @@
-// Devolución del adelanto de una transmisión cancelada (requisito 4.8).
-// Lo usa devolucion.controller.js. La devolución queda ligada al pago del adelanto (MER final)
-// y reporte.service.js la descuenta de los ingresos del mes (requisito 4.7).
+// Devolución del adelanto de una transmisión cancelada.
+// Lo usa devolucion.controller.js. La devolución queda ligada al pago del adelanto
+// y reporte.service.js la descuenta de los ingresos del mes.
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto } = require("../utils/errores");
+const auditoria = require("./auditoria.service");
 
 // Transmisión con sus pagos y la devolución de cada pago (si tiene). null si no existe.
 function buscarTransmision(transmisionId) {
@@ -18,7 +19,7 @@ function resumir(transmision) {
   const totalPagado = transmision.pagos.reduce((suma, pago) => suma + Number(pago.monto), 0);
   const adelanto = transmision.pagos.find((pago) => pago.tipo === "ADELANTO") ?? null;
   const devolucion = transmision.pagos.find((pago) => pago.devolucion)?.devolucion ?? null;
-  // El Dueño decide al cancelar (requisito 1.7) si el adelanto se devuelve o se retiene.
+  // El Dueño decide al cancelar si el adelanto se devuelve o se retiene.
   const marcadaParaDevolver =
     transmision.estado === "CANCELADA" && transmision.decisionAdelanto === "DEVOLVER";
 
@@ -79,16 +80,14 @@ async function registrar(datos, usuarioId = null) {
     data: { ...datosDevolucion, pagoId: resumen.pagoAdelantoId },
   });
 
-  // TEMPORAL: igual que en pago.service.js, hasta usar el registro de cambios del grupo (RF-48).
-  await prisma.registroCambio.create({
-    data: {
-      usuarioId,
-      modulo: "M4",
-      accion: "CREAR",
-      entidad: "Devolucion",
-      entidadId: devolucion.id,
-      detalle: `Devolución de $${devolucion.monto} del adelanto de la transmisión ${transmisionId}`,
-    },
+  // Deja el cambio anotado en el registro de cambios.
+  await auditoria.registrar(prisma, {
+    usuarioId,
+    modulo: "M4",
+    accion: "CREAR",
+    entidad: "Devolucion",
+    entidadId: devolucion.id,
+    detalle: `Devolución de $${devolucion.monto} del adelanto de la transmisión ${transmisionId}`,
   });
 
   return { ...devolucion, monto: Number(devolucion.monto) };

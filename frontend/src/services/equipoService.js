@@ -1,4 +1,4 @@
-// M3 · Llamadas a /api/equipos.
+// Llamadas a /api/equipos.
 import { pedir } from "./api";
 
 export const listarEquipos = () => pedir("/equipos");

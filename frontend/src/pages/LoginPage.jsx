@@ -1,25 +1,30 @@
-// Pantalla de inicio de sesión. Usa el hook useSesion() para iniciar la sesión.
+// Pantalla de inicio de sesión (React Hook Form + Zod). Usa el hook useSesion() para iniciar la sesión.
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginSchema } from "../schemas/auth.schema";
 import { useSesion } from "../hooks/useSesion";
 import "./LoginPage.css";
 
 function LoginPage() {
   const { iniciarSesion } = useSesion();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [enviando, setEnviando] = useState(false);
 
-  async function manejarEnvio(evento) {
-    evento.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting: enviando },
+  } = useForm({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  async function onSubmit({ email, password }) {
     setError("");
-    setEnviando(true);
-
     try {
       await iniciarSesion(email, password);
-    } catch (error) {
-      setError(error.message);
-      setEnviando(false);
+    } catch (err) {
+      setError(err.message);
     }
   }
 
@@ -53,35 +58,33 @@ function LoginPage() {
             <p>Ingresa tus credenciales para continuar.</p>
           </div>
 
-          <form className="login-form" onSubmit={manejarEnvio}>
+          <form className="login-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="login-field">
               <label htmlFor="email">Correo electrónico</label>
               <input
                 id="email"
-                name="email"
                 type="email"
                 autoComplete="username"
                 placeholder="nombre@correo.cl"
-                value={email}
-                onChange={(evento) => setEmail(evento.target.value)}
-                disabled={enviando}
-                required
+                readOnly={enviando}
+                aria-invalid={errors.email ? "true" : undefined}
+                {...register("email")}
               />
+              {errors.email && <span className="login-field-error" role="alert">{errors.email.message}</span>}
             </div>
 
             <div className="login-field">
               <label htmlFor="password">Contraseña</label>
               <input
                 id="password"
-                name="password"
                 type="password"
                 autoComplete="current-password"
                 placeholder="Ingresa tu contraseña"
-                value={password}
-                onChange={(evento) => setPassword(evento.target.value)}
-                disabled={enviando}
-                required
+                readOnly={enviando}
+                aria-invalid={errors.password ? "true" : undefined}
+                {...register("password")}
               />
+              {errors.password && <span className="login-field-error" role="alert">{errors.password.message}</span>}
             </div>
 
             {error && (

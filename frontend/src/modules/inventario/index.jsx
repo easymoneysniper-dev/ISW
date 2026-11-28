@@ -1,6 +1,6 @@
-// M3 · Inventario y kits: elige la pantalla según la sección del menú.
+// Inventario y kits: elige la pantalla según la sección del menú.
 import ModuloBase from "../ModuloBase";
-import EquiposPage from "../../pages/inventario/EquiposPage";
+import EquiposPage from "./equipos/EquiposPage";
 import KitsPage from "./kits/KitsPage";
 import AsignarKitsPage from "./asignar/AsignarKitsPage";
 import MovimientosPage from "./movimientos/MovimientosPage";

@@ -1,4 +1,4 @@
-// M3 · Salida, retorno e incidentes de equipos (RF 3.3 y 3.4). Lo usa movimiento.controller.js.
+// Salida, retorno e incidentes de equipos. Lo usa movimiento.controller.js.
 const prisma = require("../config/prisma");
 const auditoria = require("./auditoria.service");
 const { fechaChile } = require("../utils/horario");

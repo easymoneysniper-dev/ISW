@@ -1,4 +1,4 @@
-// M3 · Llamadas a /api/movimientos.
+// Llamadas a /api/movimientos.
 import { pedir } from "./api";
 
 export const movimientosDeTransmision = (transmisionId) => pedir(`/movimientos/transmision/${transmisionId}`);

@@ -1,4 +1,4 @@
-// Pruebas de las reglas de la devolución del adelanto (M4, requisito 4.8) sin base de datos.
+// Pruebas de las reglas de la devolución del adelanto sin base de datos.
 // Usan un doble de Prisma: un objeto falso que reemplaza a src/config/prisma.js.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");

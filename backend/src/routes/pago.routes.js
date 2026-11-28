@@ -11,7 +11,7 @@ const router = Router();
 // Todas las rutas de este archivo exigen sesión iniciada.
 router.use(requireAuth);
 
-// El Dueño consulta; el Contador consulta y registra (RNF-04).
+// El Dueño consulta; el Contador consulta y registra.
 router.get(
   "/transmision/:transmisionId",
   requireRol("DUENO", "CONTADOR"),

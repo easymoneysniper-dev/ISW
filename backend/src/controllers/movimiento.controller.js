@@ -1,4 +1,4 @@
-// M3 · Salida, retorno e incidentes de equipos (RF 3.3 y 3.4).
+// Salida, retorno e incidentes de equipos.
 // Lo usa movimiento.routes.js. Llama a movimiento.service.js.
 const service = require("../services/movimiento.service");
 

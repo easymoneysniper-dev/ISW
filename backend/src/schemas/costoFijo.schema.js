@@ -1,4 +1,4 @@
-// Esquemas de validación con Zod para los costos fijos del mes (M4, requisito 4.3).
+// Esquemas de validación con Zod para los costos fijos del mes.
 // Lo usa routes/costoFijo.routes.js a través de validate.middleware.js.
 const { z } = require("zod");
 

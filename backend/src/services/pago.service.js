@@ -1,8 +1,9 @@
-// Reglas y consultas de los pagos del cliente (RF-20, RF-21).
-// Lo usa pago.controller.js y, por contrato, M1 (adelantoRecibido y saldoPagado).
+// Reglas y consultas de los pagos del cliente.
+// Lo usan pago.controller.js y los services de transmisiones y kits (adelantoRecibido).
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto } = require("../utils/errores");
+const auditoria = require("./auditoria.service");
 
 const UNA_SEMANA_MS = 7 * 24 * 60 * 60 * 1000;
 const ESTADOS_SIN_PAGO = ["COTIZADA", "RECHAZADA", "CANCELADA"];
@@ -16,7 +17,7 @@ function calcularEstadoPago({ precio, totalPagado, adelantoMinimo, termino, ahor
 }
 
 // Devuelve los pagos de una transmisión con sus totales y estado. null si no existe.
-// Contrato con M1 y con reporte.service.js: no cambiar lo que devuelve.
+// Lo usan las transmisiones y reporte.service.js: no cambiar lo que devuelve.
 async function resumenPorTransmision(transmisionId) {
   const transmision = await prisma.transmision.findUnique({
     where: { id: transmisionId },
@@ -35,7 +36,7 @@ async function resumenPorTransmision(transmisionId) {
     precioCotizado: precio,
     totalPagado,
     saldoPendiente: Math.max(precio - totalPagado, 0),
-    // Lo calcula M1 al cotizar (requisito 1.2) y queda guardado en la transmisión.
+    // Se calcula al cotizar y queda guardado en la transmisión.
     requiereAdelanto: transmision.requiereAdelanto,
     adelantoMinimo,
     estadoPago: calcularEstadoPago({
@@ -79,28 +80,26 @@ async function registrar(datos, usuarioId = null) {
 
   const pago = await prisma.pago.create({ data: datos });
 
-  // TEMPORAL: cambiar por auditoriaService.registrar(...) cuando exista (RF-48).
-  await prisma.registroCambio.create({
-    data: {
-      usuarioId,
-      modulo: "M4",
-      accion: "CREAR",
-      entidad: "Pago",
-      entidadId: pago.id,
-      detalle: `Pago ${pago.tipo} de $${pago.monto} para la transmisión ${pago.transmisionId}`,
-    },
+  // Deja el cambio anotado en el registro de cambios.
+  await auditoria.registrar(prisma, {
+    usuarioId,
+    modulo: "M4",
+    accion: "CREAR",
+    entidad: "Pago",
+    entidadId: pago.id,
+    detalle: `Pago ${pago.tipo} de $${pago.monto} para la transmisión ${pago.transmisionId}`,
   });
 
   return { ...pago, monto: Number(pago.monto) };
 }
 
-// Contrato con M1 (RF-05): ¿se puede confirmar?
+// ¿Se recibió el adelanto? Se revisa antes de confirmar la transmisión.
 async function adelantoRecibido(transmisionId) {
   const resumen = await resumenPorTransmision(transmisionId);
   return Boolean(resumen) && resumen.totalPagado >= resumen.adelantoMinimo;
 }
 
-// Contrato con M1 (RF-50): ¿se puede cerrar?
+// ¿Está pagado el total? (condición para cerrar la transmisión)
 async function saldoPagado(transmisionId) {
   const resumen = await resumenPorTransmision(transmisionId);
   return Boolean(resumen) && resumen.totalPagado >= resumen.precioCotizado;

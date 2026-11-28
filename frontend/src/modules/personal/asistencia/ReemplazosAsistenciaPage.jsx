@@ -1,4 +1,4 @@
-// M2 · Reemplazos, retiros, asistencia y cámaras utilizadas (RF 2.5 a 2.7). Lo usa modules/personal/index.jsx. Llama a asignacionService y transmisionService.
+// Reemplazos, retiros, asistencia y cámaras utilizadas. Lo usa modules/personal/index.jsx. Llama a asignacionService y transmisionService.
 import { useCallback, useState } from "react";
 import { useSesion } from "../../../hooks/useSesion";
 import { useFetch } from "../../../hooks/useFetch";
@@ -439,7 +439,6 @@ export default function ReemplazosAsistenciaPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/personal", texto: "Personal y asignaciones" }}
-        eyebrow="Requisitos 2.5 a 2.7"
         titulo="Reemplazos y asistencia"
         descripcion="Gestiona reemplazos, retiros sin reemplazo, control de asistencia y cámaras utilizadas por transmisión."
         extra={<Badge tono="info">{puedeEditar ? "Gestión" : "Solo consulta"}</Badge>}

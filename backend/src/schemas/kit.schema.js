@@ -1,4 +1,4 @@
-// M3 · Validación de kits y de su asignación a transmisiones (RF 3.2 y 3.5). La usa kit.routes.js.
+// Validación de kits y de su asignación a transmisiones. La usa kit.routes.js.
 const { z } = require("zod");
 
 const MAX_ID = 2147483647;

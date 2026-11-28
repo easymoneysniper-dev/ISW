@@ -1,4 +1,4 @@
-// M3 · Pantalla: salida y retorno de equipos e incidentes (RF 3.3 y 3.4).
+// Pantalla: salida y retorno de equipos e incidentes.
 import { useCallback, useState } from "react";
 import { movimientosDeTransmision, registrarRetorno, registrarSalidas } from "../../../services/movimientoService";
 import { useSesion } from "../../../hooks/useSesion";
@@ -123,7 +123,7 @@ function MovimientosDeTransmision({ transmisionId, puedeEditar }) {
     <>
       <div className="ui-cifras">
         <div className="ui-cifra"><span>Estado</span><strong>{NOMBRE_ESTADO[transmision.estado]}</strong></div>
-        <div className="ui-cifra"><span>Inicio</span><strong className="ui-cifra-texto">{fechaHora(transmision.inicio)}</strong></div>
+        <div className="ui-cifra"><span>Inicio</span><strong>{fechaHora(transmision.inicio)}</strong></div>
         <div className="ui-cifra"><span>Equipos fuera</span><strong>{pendientes}</strong></div>
         <div className="ui-cifra"><span>Incidentes</span><strong>{salidas.filter((s) => s.incidente).length}</strong></div>
       </div>
@@ -194,7 +194,6 @@ export default function MovimientosPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/inventario", texto: "Inventario y kits" }}
-        eyebrow="Requisitos 3.3 y 3.4"
         titulo="Salida y retorno de equipos"
         descripcion="Registra qué equipos salen a cada transmisión, con quién, y cómo vuelven a la bodega."
       />

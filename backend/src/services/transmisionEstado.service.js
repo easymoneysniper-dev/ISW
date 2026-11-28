@@ -1,4 +1,4 @@
-// Cambios de estado de las transmisiones (Requisitos 1.3, 1.4, 1.5, 1.6 y 1.7).
+// Cambios de estado de las transmisiones.
 //   COTIZADA → ACEPTADA | RECHAZADA            (1.3 respuesta del cliente)
 //   ACEPTADA → CONFIRMADA                      (1.4 confirmación)
 //   ACEPTADA | CONFIRMADA → CANCELADA          (1.7 cancelación)
@@ -36,7 +36,7 @@ function exigirEstado(transmision, permitidos) {
   }
 }
 
-// Libera el personal y los kits reservados (Requisitos 1.3, 1.6 y 1.7).
+// Libera el personal y los kits reservados.
 async function liberarRecursos(tx, transmisionId) {
   // Primero se cortan los vínculos de reemplazo para poder borrar las asignaciones.
   await tx.asignacion.updateMany({ where: { transmisionId }, data: { reemplazaAId: null } });
@@ -55,7 +55,7 @@ async function cambiarEstado(tx, transmision, datos, usuarioId, detalle) {
   return actualizada;
 }
 
-// Requisito 1.3: el cliente acepta o rechaza la cotización.
+// El cliente acepta o rechaza la cotización.
 async function responder(id, respuesta, usuarioId) {
   const transmision = await buscar(id);
   exigirEstado(transmision, ["COTIZADA"]);
@@ -71,7 +71,7 @@ async function responder(id, respuesta, usuarioId) {
   });
 }
 
-// Requisito 1.4: confirma una transmisión Aceptada; si requiere adelanto, debe estar recibido.
+// Confirma una transmisión Aceptada; si requiere adelanto, debe estar recibido.
 async function confirmar(id, usuarioId) {
   const transmision = await buscar(id);
   exigirEstado(transmision, ["ACEPTADA"]);
@@ -89,7 +89,7 @@ async function confirmar(id, usuarioId) {
   });
 }
 
-// Requisito 1.6: cambia fecha y horario; libera personal y kits para asignarlos otra vez.
+// Cambia fecha y horario; libera personal y kits para asignarlos otra vez.
 async function reprogramar(id, { inicio, termino }, usuarioId) {
   const transmision = await buscar(id);
   exigirEstado(transmision, ESTADOS_MODIFICABLES);
@@ -113,7 +113,7 @@ async function reprogramar(id, { inicio, termino }, usuarioId) {
   });
 }
 
-// Requisito 1.7: cancela con motivo; si hubo adelanto, exige decidir si se retiene o se devuelve.
+// Cancela con motivo; si hubo adelanto, exige decidir si se retiene o se devuelve.
 async function cancelar(id, { motivo, decisionAdelanto }, usuarioId) {
   const transmision = await buscar(id);
   exigirEstado(transmision, ESTADOS_MODIFICABLES);
@@ -131,7 +131,7 @@ async function cancelar(id, { motivo, decisionAdelanto }, usuarioId) {
     advertencias.push("Faltan menos de siete días para el evento: es posible retener el adelanto");
   }
   if (huboAdelanto && decisionAdelanto === "DEVOLVER") {
-    advertencias.push("El Contador debe registrar la devolución del adelanto (Requisito 4.8)");
+    advertencias.push("El Contador debe registrar la devolución del adelanto");
   }
 
   return prisma.$transaction(async (tx) => {
@@ -146,7 +146,7 @@ async function cancelar(id, { motivo, decisionAdelanto }, usuarioId) {
   });
 }
 
-// --- Requisito 1.5: estados automáticos -------------------------------------------------
+// --- Estados automáticos -------------------------------------------------------------
 
 // Realizada → Rendida: asistencia confirmada, equipos devueltos (con incidente si volvieron mal)
 // y rendición de gastos completa.

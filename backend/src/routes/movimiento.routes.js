@@ -1,4 +1,4 @@
-// M3 · Rutas /api/movimientos (RF 3.3 y 3.4). Registra el Jefe de Área Técnica; el Dueño consulta.
+// Rutas /api/movimientos. Registra el Jefe de Área Técnica; el Dueño consulta.
 const { Router } = require("express");
 const validate = require("../middlewares/validate.middleware");
 const { requireAuth, requireRol } = require("../middlewares/auth.middleware");

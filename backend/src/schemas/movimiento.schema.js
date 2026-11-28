@@ -1,4 +1,4 @@
-// M3 · Validación de salidas, retornos e incidentes (RF 3.3 y 3.4). La usa movimiento.routes.js.
+// Validación de salidas, retornos e incidentes. La usa movimiento.routes.js.
 const { z } = require("zod");
 
 const MAX_ID = 2147483647;

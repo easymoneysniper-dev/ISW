@@ -1,4 +1,4 @@
-// M1 · Calendario mensual y clientes (RF 1.8–1.11). La ficha se abre con un clic sobre el evento del día.
+// Calendario mensual y clientes. La ficha se abre con un clic sobre el evento del día.
 import { useCallback, useState } from "react";
 import { obtenerCalendario } from "../../../services/transmisionService";
 import { useFetch } from "../../../hooks/useFetch";
@@ -38,7 +38,6 @@ export default function CalendarioPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/transmisiones", texto: "Transmisiones y cotización" }}
-        eyebrow="Requisitos 1.8 a 1.11"
         titulo="Calendario y clientes"
         descripcion="Revisa las transmisiones de cada mes y abre su ficha desde la fecha. Mantén el registro de clientes."
       />

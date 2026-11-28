@@ -1,4 +1,4 @@
-// Rutas de reportes del M4. Se montan en /api/reportes (ver routes/index.js).
+// Rutas de reportes de finanzas. Se montan en /api/reportes (ver routes/index.js).
 const { Router } = require("express");
 const { requireAuth, requireRol } = require("../middlewares/auth.middleware");
 const validate = require("../middlewares/validate.middleware");

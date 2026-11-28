@@ -1,4 +1,4 @@
-// M2 · Asignación de trabajadores y definición de comisiones (RF 2.3 y 2.4). Lo usa modules/personal/index.jsx. Llama a asignacionService y transmisionService.
+// Asignación de trabajadores y definición de comisiones. Lo usa modules/personal/index.jsx. Llama a asignacionService y transmisionService.
 import { useCallback, useState } from "react";
 import { useSesion } from "../../../hooks/useSesion";
 import { useFetch } from "../../../hooks/useFetch";
@@ -317,7 +317,6 @@ export default function AsignacionesPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/personal", texto: "Personal y asignaciones" }}
-        eyebrow="Requisitos 2.3 y 2.4"
         titulo="Asignaciones y porcentajes"
         descripcion="Asigna trabajadores activos a transmisiones confirmadas y define el porcentaje de comisión sobre el precio cotizado."
         extra={<Badge tono="info">{puedeEditar ? "Gestión" : "Solo consulta"}</Badge>}

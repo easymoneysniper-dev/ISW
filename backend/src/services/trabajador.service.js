@@ -1,4 +1,4 @@
-// Lógica de negocio para el registro y gestión de trabajadores (RF-10).
+// Lógica de negocio para el registro y gestión de trabajadores.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto } = require("../utils/errores");
 
@@ -100,7 +100,7 @@ async function actualizarTrabajador(id, datos, usuarioId) {
     });
     if (pendientes > 0) {
       throw conflicto(
-        `No se puede desactivar: tiene ${pendientes} asignación(es) en transmisiones futuras. Reemplázalo o retíralo primero (Requisitos 2.2 y 2.9)`
+        `No se puede desactivar: tiene ${pendientes} asignación(es) en transmisiones futuras. Reemplázalo o retíralo primero`
       );
     }
   }
@@ -139,7 +139,7 @@ async function actualizarTrabajador(id, datos, usuarioId) {
   return actualizado;
 }
 
-// Requisito 2.4: transmisiones y comisiones de un trabajador en un período.
+// Transmisiones y comisiones de un trabajador en un período.
 // Solo aparecen aquellas en que fue asignado, reemplazado o tuvo asistencia confirmada.
 async function historialTrabajador(id, { desde, hasta }) {
   const trabajador = await prisma.trabajador.findUnique({

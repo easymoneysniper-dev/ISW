@@ -1,4 +1,4 @@
-// M3 · Ventana para registrar un incidente (RF 3.4).
+// Ventana para registrar un incidente.
 import { useState } from "react";
 import { registrarIncidente } from "../../../services/movimientoService";
 import { useSesion } from "../../../hooks/useSesion";

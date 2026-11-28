@@ -1,14 +1,13 @@
-// Reglas y consultas de los costos fijos del mes (M4, requisito 4.3).
-// Lo usan costoFijo.controller.js y reporte.service.js (resumen mensual, requisito 4.7).
+// Reglas y consultas de los costos fijos del mes.
+// Lo usan costoFijo.controller.js y reporte.service.js (resumen mensual).
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto } = require("../utils/errores");
+const auditoria = require("./auditoria.service");
 
-// TEMPORAL: cambiar por auditoriaService.registrar(...) cuando exista (RF-48).
+// Deja el cambio anotado en el registro de cambios.
 function registrarCambio(usuarioId, accion, entidadId, detalle) {
-  return prisma.registroCambio.create({
-    data: { usuarioId, modulo: "M4", accion, entidad: "CostoFijo", entidadId, detalle },
-  });
+  return auditoria.registrar(prisma, { usuarioId, modulo: "M4", accion, entidad: "CostoFijo", entidadId, detalle });
 }
 
 // Costos fijos de un mes con su total.
@@ -28,7 +27,7 @@ async function listarPorPeriodo(anio, mes) {
   };
 }
 
-// Registra un costo fijo y lo devuelve. No se repite el mismo nombre en el mismo mes y año (MER final).
+// Registra un costo fijo y lo devuelve. No se repite el mismo nombre en el mismo mes y año.
 async function registrar(datos, usuarioId = null) {
   const repetido = await prisma.costoFijo.findFirst({
     where: {
