@@ -1,4 +1,4 @@
-// M3 · Pantalla: incidentes y reporte mensual de compras y pérdidas (RF 3.4 y 3.6).
+// Pantalla: incidentes y reporte mensual de compras y pérdidas.
 import { useCallback, useState } from "react";
 import { obtenerReporteMensual } from "../../../services/equipoService";
 import { useFetch } from "../../../hooks/useFetch";
@@ -97,7 +97,6 @@ export default function ReportePage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/inventario", texto: "Inventario y kits" }}
-        eyebrow="Requisitos 3.4 y 3.6"
         titulo="Incidentes y reporte mensual"
         descripcion="Compras, pérdidas y bajas de equipos del mes, con sus montos. Los incidentes se registran al marcar el retorno."
       />

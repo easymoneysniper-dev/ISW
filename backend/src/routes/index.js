@@ -25,11 +25,11 @@ const router = Router();
 router.use("/", healthRoutes); // /api/health, /api/db-test
 router.use("/", authRoutes); // /api/login, /api/sesion, /api/logout
 router.use("/transmisiones", transmisionRoutes); // /api/transmisiones
-router.use("/clientes", clienteRoutes); // /api/clientes (RF 1.9–1.11)
+router.use("/clientes", clienteRoutes); // /api/clientes
 router.use("/trabajadores", trabajadorRoutes); // /api/trabajadores
-router.use("/equipos", equipoRoutes); // RF 3.1 y 3.6
-router.use("/kits", kitRoutes); // /api/kits (RF 3.2 y 3.5)
-router.use("/movimientos", movimientoRoutes); // /api/movimientos (RF 3.3 y 3.4)
+router.use("/equipos", equipoRoutes); // /api/equipos
+router.use("/kits", kitRoutes); // /api/kits
+router.use("/movimientos", movimientoRoutes); // /api/movimientos
 router.use("/disponibilidades", disponibilidadRoutes);
 router.use("/asignaciones", asignacionRoutes);
 router.use("/pagos", pagoRoutes); // /api/pagos

@@ -1,4 +1,4 @@
-// M3 · Equipos (RF 3.1 y 3.6). Recibe las peticiones, llama al service y responde.
+// Equipos y reporte mensual. Recibe las peticiones, llama al service y responde.
 // Lo usa equipo.routes.js. Llama a equipo.service.js.
 const service = require("../services/equipo.service");
 

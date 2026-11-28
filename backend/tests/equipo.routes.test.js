@@ -1,4 +1,4 @@
-// M3 · Pruebas de las rutas de equipos (sesión y BD simuladas).
+// Pruebas de las rutas de equipos (sesión y BD simuladas).
 const { test, before, after, afterEach, mock } = require("node:test");
 const assert = require("node:assert/strict");
 const express = require("express");

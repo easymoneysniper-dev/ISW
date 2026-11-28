@@ -1,4 +1,4 @@
-// M3 · Rutas /api/kits (RF 3.2 y 3.5).
+// Rutas /api/kits.
 // Kits: los gestiona el Jefe de Área Técnica. Asignación a transmisiones: el Dueño.
 const { Router } = require("express");
 const validate = require("../middlewares/validate.middleware");

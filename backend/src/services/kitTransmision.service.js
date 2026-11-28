@@ -1,4 +1,4 @@
-// M3 · Asignación de kits a transmisiones (RF 3.5). Lo usa kit.controller.js.
+// Asignación de kits a transmisiones. Lo usa kit.controller.js.
 // Al asignar o retirar un kit se recalcula la cotización (cotizacion.service.js).
 const prisma = require("../config/prisma");
 const auditoria = require("./auditoria.service");

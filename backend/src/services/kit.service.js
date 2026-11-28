@@ -1,4 +1,4 @@
-// M3 · Kits (RF 3.2). Lo usa kit.controller.js.
+// Kits. Lo usa kit.controller.js.
 const prisma = require("../config/prisma");
 const auditoria = require("./auditoria.service");
 const { recargoPorCategoria } = require("./cotizacion.service");

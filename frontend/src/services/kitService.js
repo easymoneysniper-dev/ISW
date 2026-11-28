@@ -1,4 +1,4 @@
-// M3 · Llamadas a /api/kits.
+// Llamadas a /api/kits.
 import { pedir } from "./api";
 
 export const listarKits = () => pedir("/kits");

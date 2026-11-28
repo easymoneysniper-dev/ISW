@@ -1,4 +1,4 @@
-// M3 · Validación de equipos (RF 3.1 y 3.6). La usa equipo.routes.js.
+// Validación de equipos y del mes de compras. La usa equipo.routes.js.
 const { z } = require("zod");
 
 const estadosEquipo = ["DISPONIBLE", "DANADO", "EN_REPARACION", "PERDIDO", "DADO_DE_BAJA"];

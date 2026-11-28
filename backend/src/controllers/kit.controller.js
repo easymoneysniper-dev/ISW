@@ -1,4 +1,4 @@
-// M3 · Kits y su asignación a transmisiones (RF 3.2 y 3.5).
+// Kits y su asignación a transmisiones.
 // Lo usa kit.routes.js. Llama a kit.service.js y kitTransmision.service.js.
 const kitService = require("../services/kit.service");
 const kitTransmisionService = require("../services/kitTransmision.service");

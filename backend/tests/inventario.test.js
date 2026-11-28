@@ -1,4 +1,4 @@
-// M3 · Pruebas de kits, asignación a transmisiones, salidas, retornos e incidentes (BD simulada).
+// Pruebas de kits, asignación a transmisiones, salidas, retornos e incidentes (BD simulada).
 const { test, beforeEach } = require("node:test");
 const assert = require("node:assert/strict");
 

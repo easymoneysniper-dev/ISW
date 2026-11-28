@@ -1,4 +1,4 @@
-// M3 · Equipos y reporte mensual (RF 3.1 y 3.6). Lo usa equipo.controller.js.
+// Equipos y reporte mensual. Lo usa equipo.controller.js.
 const prisma = require("../config/prisma");
 const auditoria = require("./auditoria.service");
 const { fechaChile } = require("../utils/horario");
@@ -44,7 +44,7 @@ async function guardar(datos, usuarioId, id = null) {
       // Un equipo que ya estaba en el kit puede quedarse aunque no esté disponible.
       const entraAUnKit = nuevoKitNombre || (campos.kitId && campos.kitId !== anterior?.kitId);
       if (entraAUnKit && campos.estado !== "DISPONIBLE") {
-        throw datosInvalidos("Solo un equipo disponible puede incorporarse a un kit (Requisito 3.2)");
+        throw datosInvalidos("Solo un equipo disponible puede incorporarse a un kit");
       }
 
       if (nuevoKitNombre) {

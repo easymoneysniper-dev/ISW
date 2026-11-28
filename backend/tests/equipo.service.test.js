@@ -1,4 +1,4 @@
-// M3 · Pruebas del service de equipos (BD simulada).
+// Pruebas del service de equipos (BD simulada).
 const { test, mock, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
 // Prisma usa proxies; se sustituye el módulo por un doble antes de cargar el service.
@@ -55,7 +55,7 @@ test("mes sin compras devuelve total cero y una lista vacía", async () => {
   assert.deepEqual(await service.comprasMensuales("2026-02"), { mes: "2026-02", cantidad: 0, total: "0", equipos: [] });
 });
 
-test("al dar de baja guarda la fecha de baja y al volver a disponible la limpia (Requisito 3.1)", async () => {
+test("al dar de baja guarda la fecha de baja y al volver a disponible la limpia", async () => {
   let guardado;
   const tx = (anterior) => ({
     equipo: {
@@ -74,7 +74,7 @@ test("al dar de baja guarda la fecha de baja y al volver a disponible la limpia 
   assert.equal(guardado.fechaBaja, null);
 });
 
-test("un equipo no disponible no puede entrar a un kit (Requisito 3.2)", async () => {
+test("un equipo no disponible no puede entrar a un kit", async () => {
   mock.method(prisma, "$transaction", async (fn) => fn({
     equipo: { findUnique: async () => ({ estado: "DANADO", fechaBaja: null, kitId: null }) },
   }));

@@ -1,4 +1,4 @@
-// M3 · Pantalla: asignar kits a transmisiones (RF 3.5). Solo el Dueño asigna o retira.
+// Pantalla: asignar kits a transmisiones. Solo el Dueño asigna o retira.
 import { useCallback, useState } from "react";
 import { asignarKit, kitsDeTransmision, retirarKit } from "../../../services/kitService";
 import { useSesion } from "../../../hooks/useSesion";
@@ -133,7 +133,6 @@ export default function AsignarKitsPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/inventario", texto: "Inventario y kits" }}
-        eyebrow="Requisito 3.5"
         titulo="Asignar kits a transmisiones"
         descripcion="Reserva kits para una transmisión. El precio cotizado y el adelanto se recalculan solos."
       />

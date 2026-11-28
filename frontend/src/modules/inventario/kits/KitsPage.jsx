@@ -1,4 +1,4 @@
-// M3 · Pantalla: kits (RF 3.2). Gestiona el Jefe de Área Técnica; el Dueño consulta.
+// Pantalla: kits. Gestiona el Jefe de Área Técnica; el Dueño consulta.
 import { useState } from "react";
 import { listarKits } from "../../../services/kitService";
 import { listarEquipos } from "../../../services/equipoService";
@@ -33,7 +33,6 @@ export default function KitsPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/inventario", texto: "Inventario y kits" }}
-        eyebrow="Requisito 3.2"
         titulo="Kits"
         descripcion="Arma los kits con equipos disponibles, clasifícalos y decide si están en condiciones de salir."
         extra={<Badge tono="info">{puedeEditar ? "Gestión de kits" : "Solo consulta"}</Badge>}
