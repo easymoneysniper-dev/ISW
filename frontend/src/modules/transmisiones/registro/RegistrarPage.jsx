@@ -1,4 +1,4 @@
-// M1 · Registrar y cotizar una transmisión (RF 1.1 y 1.2): cliente registrado o nuevo, datos del evento,
+// Registrar y cotizar una transmisión: cliente registrado o nuevo, datos del evento,
 // disponibilidad de personal y kits en ese horario, y vista previa de la cotización.
 import { useState } from "react";
 import { crearTransmision, consultarDisponibilidad } from "../../../services/transmisionService";
@@ -91,7 +91,6 @@ export default function RegistrarPage() {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/transmisiones", texto: "Transmisiones y cotización" }}
-        eyebrow="Requisitos 1.1 y 1.2"
         titulo="Registrar y cotizar transmisión"
         descripcion="Registra la transmisión que pidió el cliente. Queda Cotizada con su precio y la indicación de adelanto."
       />

@@ -1,5 +1,5 @@
-// M1 · Lista de transmisiones con filtro por estado. Desde aquí se abre la ficha para responder,
-// confirmar (RF 1.3, 1.4) o reprogramar, modificar y cancelar (RF 1.6, 1.7, 1.12).
+// Lista de transmisiones con filtro por estado. Desde aquí se abre la ficha para responder,
+// confirmar, reprogramar, modificar o cancelar.
 // modo "cambios" muestra solo las Aceptadas y Confirmadas.
 import { useCallback, useState } from "react";
 import { listarTransmisiones } from "../../../services/transmisionService";
@@ -18,12 +18,10 @@ import FichaTransmision from "../ficha/FichaTransmision";
 
 const TEXTOS = {
   estados: {
-    eyebrow: "Requisitos 1.3, 1.4 y 1.5",
     titulo: "Estados y confirmación",
     descripcion: "Registra la respuesta del cliente y confirma las transmisiones. Realizada, Rendida y Cerrada avanzan solas.",
   },
   cambios: {
-    eyebrow: "Requisitos 1.6, 1.7 y 1.12",
     titulo: "Cambios y cancelaciones",
     descripcion: "Reprograma, modifica los requerimientos o cancela transmisiones Aceptadas o Confirmadas.",
   },
@@ -43,7 +41,6 @@ export default function TransmisionesPage({ modo = "estados" }) {
     <section className="ui-pagina">
       <CabeceraPagina
         volver={{ href: "#/transmisiones", texto: "Transmisiones y cotización" }}
-        eyebrow={textos.eyebrow}
         titulo={textos.titulo}
         descripcion={textos.descripcion}
         extra={<Boton onClick={() => { window.location.hash = "#/transmisiones/registro"; }}>Registrar transmisión</Boton>}
