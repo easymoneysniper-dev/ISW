@@ -1,4 +1,4 @@
-// Recibe las peticiones de reportes del M4, llama al service y responde.
+// Recibe las peticiones de reportes de finanzas, llama al service y responde.
 // Lo usa routes/reporte.routes.js y llama a services/reporte.service.js.
 // Si el service lanza un error, Express 5 lo pasa a error.middleware.js, que responde.
 const reporteService = require("../services/reporte.service");

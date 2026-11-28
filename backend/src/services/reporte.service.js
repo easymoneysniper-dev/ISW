@@ -1,29 +1,51 @@
-// Cálculos del M4: resumen mensual (requisito 4.7) y rentabilidad por transmisión (4.6).
-// Lo usa reporte.controller.js. No guarda nada: todo se calcula con los registros (MER final).
+// Cálculos de finanzas: resumen mensual y rentabilidad por transmisión.
+// Lo usa reporte.controller.js. No guarda nada: todo se calcula con los registros.
 // Si una regla no se cumple, lanza un error de negocio y lo responde error.middleware.js.
 const prisma = require("../config/prisma");
 const { noEncontrado, conflicto } = require("../utils/errores");
 const pagoService = require("./pago.service");
 const costoFijoService = require("./costoFijo.service");
 
-// ---------------------------------------------------------------------------
-// TEMPORALES: devuelven 0 hasta que M2 y M3 tengan sus funciones.
-// Cuando existan, se cambia solo el cuerpo de cada una (acordarlo en la reunión).
-// ---------------------------------------------------------------------------
+// Comisiones liquidadas: el porcentaje de cada asignación sobre el precio cotizado.
+// Con transmisionId cuenta las de esa transmisión; si no, las liquidadas dentro del período.
+async function sumarComisionesLiquidadas({ transmisionId, inicio, fin } = {}) {
+  const where = transmisionId
+    ? { transmisionId, fechaLiquidacion: { not: null } }
+    : { fechaLiquidacion: { gte: inicio, lt: fin } };
 
-// M2 (requisito 2.2): comisiones liquidadas en el período.
-async function comisionesLiquidadasTemporal({ transmisionId, inicio, fin } = {}) {
-  return 0;
+  const asignaciones = await prisma.asignacion.findMany({
+    where,
+    select: { porcentajeComision: true, transmision: { select: { precioCotizado: true } } },
+  });
+
+  return asignaciones.reduce(
+    (suma, a) => suma + Math.round((numero(a.transmision.precioCotizado) * numero(a.porcentajeComision)) / 100),
+    0
+  );
 }
 
-// M3 (requisitos 3.4 y 3.6): pérdidas de equipos en el período o de una transmisión.
-async function perdidasEquiposTemporal({ transmisionId, inicio, fin } = {}) {
-  return 0;
+// Pérdidas de equipos: incidentes de pérdida o robo, por el precio de compra del equipo.
+// Los daños no cuentan como pérdida (igual que el reporte mensual de inventario).
+async function sumarPerdidasEquipos({ transmisionId, inicio, fin } = {}) {
+  const where = { tipo: { in: ["PERDIDA", "ROBO"] } };
+  if (transmisionId) where.salida = { transmisionId };
+  else where.fecha = { gte: inicio, lt: fin };
+
+  const incidentes = await prisma.incidente.findMany({
+    where,
+    select: { salida: { select: { equipo: { select: { precioCompra: true } } } } },
+  });
+
+  return incidentes.reduce((suma, i) => suma + numero(i.salida.equipo.precioCompra), 0);
 }
 
-// M3 (requisito 3.6): compras de equipos en el período.
-async function comprasEquiposTemporal({ inicio, fin } = {}) {
-  return 0;
+// Compras de equipos: suma del precio de los equipos comprados en el período.
+async function sumarComprasEquipos({ inicio, fin }) {
+  const compras = await prisma.equipo.aggregate({
+    _sum: { precioCompra: true },
+    where: { fechaCompra: { gte: inicio, lt: fin } },
+  });
+  return numero(compras._sum.precioCompra);
 }
 
 // Suma de un campo de Prisma (Decimal o null) como número.
@@ -68,7 +90,7 @@ async function pagosPendientesDelMes(inicio, fin) {
   return pendientes;
 }
 
-// Requisito 4.7: solo cuenta los registros con fecha dentro del mes y año elegidos.
+// Solo cuenta los registros con fecha dentro del mes y año elegidos.
 async function resumenMensual(anio, mes) {
   const { inicio, fin } = rangoDelMes(anio, mes);
   const enElMes = { gte: inicio, lt: fin };
@@ -91,9 +113,9 @@ async function resumenMensual(anio, mes) {
     costoFijoService.listarPorPeriodo(anio, mes),
   ]);
 
-  const comisiones = await comisionesLiquidadasTemporal({ inicio, fin });
-  const perdidasEquipos = await perdidasEquiposTemporal({ inicio, fin });
-  const comprasEquipos = await comprasEquiposTemporal({ inicio, fin });
+  const comisiones = await sumarComisionesLiquidadas({ inicio, fin });
+  const perdidasEquipos = await sumarPerdidasEquipos({ inicio, fin });
+  const comprasEquipos = await sumarComprasEquipos({ inicio, fin });
 
   // Ingresos: pagos del mes (incluye adelantos retenidos) menos devoluciones del mes.
   const ingresos = numero(pagos._sum.monto) - numero(devoluciones._sum.monto);
@@ -128,7 +150,7 @@ async function resumenMensual(anio, mes) {
   };
 }
 
-// Requisito 4.6: solo si la transmisión está Rendida o Cerrada.
+// Solo si la transmisión está Rendida o Cerrada.
 async function rentabilidadTransmision(transmisionId) {
   const transmision = await prisma.transmision.findUnique({ where: { id: transmisionId } });
 
@@ -152,9 +174,9 @@ async function rentabilidadTransmision(transmisionId) {
 
   const ingresos = numero(pagos._sum.monto) - numero(devoluciones._sum.monto);
   const aportesCumplidos = numero(aportes._sum.valorPesos);
-  const comisiones = await comisionesLiquidadasTemporal({ transmisionId });
+  const comisiones = await sumarComisionesLiquidadas({ transmisionId });
   const totalGastos = numero(gastos._sum.monto);
-  const perdidasEquipos = await perdidasEquiposTemporal({ transmisionId });
+  const perdidasEquipos = await sumarPerdidasEquipos({ transmisionId });
 
   return {
     transmisionId,

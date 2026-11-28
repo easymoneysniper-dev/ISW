@@ -1,4 +1,4 @@
-// Pruebas de la rentabilidad por transmisión (M4, requisito 4.6) sin base de datos.
+// Pruebas de la rentabilidad por transmisión sin base de datos.
 // Usan un doble de Prisma: un objeto falso que reemplaza a src/config/prisma.js.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -12,6 +12,9 @@ const prisma = {
   devolucion: { aggregate: suma("devolucion", "monto") },
   aporte: { aggregate: suma("aporte", "valorPesos") },
   gasto: { aggregate: suma("gasto", "monto") },
+  asignacion: { findMany: async () => [] },
+  incidente: { findMany: async () => [] },
+  equipo: { aggregate: async () => ({ _sum: { precioCompra: 0 } }) },
 };
 const rutaPrisma = require.resolve("../src/config/prisma");
 require.cache[rutaPrisma] = { id: rutaPrisma, filename: rutaPrisma, loaded: true, exports: prisma };
@@ -48,7 +51,22 @@ test("rentabilidad: transmisión rendida devuelve el cálculo directo", async ()
   const resultado = await reporteService.rentabilidadTransmision(3);
   assert.equal(resultado.ingresos, 200000);
   assert.equal(resultado.gastos, 21400);
-  // 200000 + 50000 - 0 comisiones - 21400 gastos - 0 pérdidas (M2 y M3 aún en 0)
+  // 200000 + 50000 - 0 comisiones - 21400 gastos - 0 pérdidas
   assert.equal(resultado.rentabilidad, 228600);
   assert.equal(resultado.resultado, undefined);
+});
+
+test("rentabilidad: resta las comisiones liquidadas y las pérdidas de equipos", async () => {
+  prisma.transmision.findUnique = async () => ({ id: 4, estado: "CERRADA", nombreEvento: "Gala" });
+  Object.assign(sumas, { pago: 300000, devolucion: 0, aporte: 0, gasto: 10000 });
+  prisma.asignacion.findMany = async () => [
+    { porcentajeComision: 10, transmision: { precioCotizado: 300000 } },
+    { porcentajeComision: 5, transmision: { precioCotizado: 300000 } },
+  ];
+  prisma.incidente.findMany = async () => [{ salida: { equipo: { precioCompra: 45000 } } }];
+  const resultado = await reporteService.rentabilidadTransmision(4);
+  assert.equal(resultado.comisiones, 45000);
+  assert.equal(resultado.perdidasEquipos, 45000);
+  // 300000 - 45000 comisiones - 10000 gastos - 45000 pérdidas
+  assert.equal(resultado.rentabilidad, 200000);
 });
