@@ -1,6 +1,6 @@
-// Manejo central de errores (Clase 3). Va al final de app.js.
+// Manejo central de errores. Va al final de app.js.
 // En Express 5, si un controller async lanza un error, llega aquí solo.
-// Es el ÚNICO lugar que arma respuestas de error (ayudantía 6).
+// Es el ÚNICO lugar que arma respuestas de error.
 const { ErrorNegocio } = require("../utils/errores");
 
 // Ruta que no existe dentro de /api -> 404 en JSON.

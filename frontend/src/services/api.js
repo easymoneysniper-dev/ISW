@@ -1,4 +1,4 @@
-// ÚNICO archivo que conoce la dirección del backend (Clase 6).
+// ÚNICO archivo que conoce la dirección del backend.
 // Los demás services usan pedir() para hablar con la API.
 //   Local:    VITE_API_URL=http://localhost:3000/api
 //   Servidor: VITE_API_URL=/api

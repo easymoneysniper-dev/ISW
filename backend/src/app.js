@@ -28,7 +28,7 @@ app.use("/api", routes);
 app.use("/api", rutaNoEncontrada);
 
 // En el servidor (NODE_ENV=production) el backend también entrega el frontend compilado,
-// así todo funciona por un solo puerto y el frontend usa VITE_API_URL=/api (Clase 5).
+// así todo funciona por un solo puerto y el frontend usa VITE_API_URL=/api.
 const carpetaFrontend = path.join(__dirname, "..", "..", "frontend", "dist");
 
 if (process.env.NODE_ENV === "production" && fs.existsSync(carpetaFrontend)) {

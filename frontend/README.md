@@ -1,16 +1,25 @@
-# React + Vite
+# Frontend · Central En Vivo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página web del sistema, hecha con React 19 y Vite. Las instrucciones completas para correr todo el proyecto están en el [README principal](../README.md).
 
-Currently, two official plugins are available:
+## Comandos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Inicia la página en modo desarrollo |
+| `npm run build` | Compila la página en `dist/` |
+| `npm run preview` | Muestra la versión compilada |
+| `npm run lint` | Revisa el código con ESLint |
+| `npm run test:run` | Corre las pruebas con Vitest |
 
-## React Compiler
+## Reglas del código
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Ant Design solo se usa dentro de `src/components/ui`. Las pantallas usan esos componentes (Boton, Card, Campo, DataTable, Alerta, etc.).
+- Las pantallas cargan datos con `useFetch` y guardan con `useAccion`. Solo `src/services` llama a la API.
+- Los formularios usan React Hook Form con un esquema de Zod en `src/schemas`, y cada esquema tiene sus pruebas en `src/schemas/__tests__`.
+- No se usan estilos en línea: las clases comunes están en `src/index.css`.
 
-## Expanding the ESLint configuration
+## Variables de entorno
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `.env.example`: copiar como `.env` para trabajar en el computador (`VITE_API_URL=http://localhost:3000/api`).
+- `.env.production.example`: copiar como `.env.production` en el servidor (`VITE_API_URL=/api`).

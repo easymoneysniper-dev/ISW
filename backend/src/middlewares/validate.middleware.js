@@ -1,4 +1,4 @@
-// Middleware genérico de validación con Zod (Clase 3).
+// Middleware genérico de validación con Zod.
 // Se usa en las rutas: validate(esquema, "body" | "params" | "query").
 // Si los datos no cumplen el esquema, corta la petición con 400 y no llega al controller.
 function validate(schema, target = "body") {

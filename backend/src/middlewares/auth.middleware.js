@@ -1,6 +1,6 @@
 // Middlewares de acceso. Se ponen en las rutas antes del controller.
 //   requireAuth           -> ¿hay sesión iniciada? si no, 401
-//   requireRol("DUENO")   -> ¿el rol del usuario puede entrar? si no, 403 (RNF-04)
+//   requireRol("DUENO")   -> ¿el rol del usuario puede entrar? si no, 403
 
 function requireAuth(req, res, next) {
   if (!req.session.usuario) {
