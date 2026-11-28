@@ -182,6 +182,11 @@
   font-size: 14px;
 }
 
+.login-field-error {
+  color: #b91c1c;
+  font-size: 13px;
+}
+
 .login-help {
   margin: 26px 0 0;
   padding-top: 22px;
