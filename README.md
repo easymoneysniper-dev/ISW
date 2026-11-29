@@ -8,9 +8,10 @@ Proyecto del curso Ingeniería de Software, Grupo 3.
 
 | Integrante | Parte del sistema |
 | --- | --- |
-| Alonso | Finanzas y auspiciadores |
-| Cristóbal | Personal |
-
+| Alonso Barra | Finanzas y auspiciadores |
+| Cristóbal Bravo | Personal |
+| Alexis Arévalo | Inventario y kits |
+|Gabriel Ascencio | Transmisiones y clientes |
 Inventario y kits, y Transmisiones y clientes, quedaron a cargo de los dos.
 
 ## Módulos y roles
@@ -96,5 +97,3 @@ En el servidor el backend corre con `NODE_ENV=production` y entrega también el 
 
 1. En `frontend`, copia `.env.production.example` como `.env.production` y corre `npm run build`.
 2. En `backend`, aplica las migraciones con `npx prisma migrate deploy` y deja el proceso corriendo con PM2.
-
-Las claves y datos de acceso del servidor nunca se suben al repositorio.
