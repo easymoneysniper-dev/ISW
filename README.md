@@ -92,7 +92,9 @@ frontend/
 
 ## Servidor
 
-En el servidor el backend corre con `NODE_ENV=production` y entrega también el frontend compilado, así todo funciona por un solo puerto:
+En el servidor de la facultad, nginx entrega el frontend compilado y manda las peticiones a `/api` al backend, que corre en el puerto 3000 con PM2:
 
-1. En `frontend`, copia `.env.production.example` como `.env.production` y corre `npm run build`.
-2. En `backend`, aplica las migraciones con `npx prisma migrate deploy` y deja el proceso corriendo con PM2.
+1. En `frontend`, copia `.env.production.example` como `.env.production`, corre `npm run build` y copia la carpeta `dist` a `/var/www/isw`.
+2. En `backend`, aplica las migraciones con `npx prisma migrate deploy` y reinicia el proceso con PM2.
+
+Si no hay nginx, el backend también puede entregar la página (con `NODE_ENV=production` usa la carpeta `frontend/dist`).
