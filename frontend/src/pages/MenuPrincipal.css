@@ -24,7 +24,6 @@
 .menu-link { color:#185f9d; font-weight:bold; margin-top:auto; padding-top:20px; }
 .menu-numero { font-size:13px; background:#edf3fa; color:#185f9d; padding:5px 11px; border-radius:6px; }
 .menu-resumen { display:block; padding:20px; border:1px solid #b9ccdf; border-radius:10px; background:#eaf1f8; text-decoration:none; }
-.menu-resumen small { margin-left:12px; }
 .menu-app a:focus-visible,.menu-app button:focus-visible { outline:3px solid #cf8b13; outline-offset:4px; }
 .menu-footer { padding:20px 32px; border-top:1px solid #dfe5ed; color:#64748b; font-size:13px; }
 .panel-modulo { background:white; border:1px solid #dce4ee; border-radius:14px; padding:28px; }
