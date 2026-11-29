@@ -56,7 +56,7 @@ export default function MenuPrincipal() {
           <small>{accionesPermitidas(modulo, usuario.rol).length} secciones · {accionesPermitidas(modulo, usuario.rol).some((accion) => accion.disponible) ? "Con funciones disponibles" : "En preparación"}</small>
           <span className="menu-link">Entrar al módulo →</span>
         </a>)}</div>
-        {["DUENO", "ADMIN_DESARROLLO"].includes(usuario.rol) && <a className="menu-resumen" href="#/finanzas/resumen">Consultar resumen mensual → <small>En preparación</small></a>}
+        {["DUENO", "ADMIN_DESARROLLO"].includes(usuario.rol) && <a className="menu-resumen" href="#/finanzas/resumen">Consultar resumen mensual →</a>}
         {disponibles.length === 0 && <p role="alert">Tu rol no tiene módulos habilitados. Contacta al administrador.</p>}
       </> : Pantalla ? <Pantalla modulo={ruta.modulo} accion={ruta.accion} rol={usuario.rol} /> : <section>
         <h1>{ruta.tipo === "prohibida" ? "Acceso no permitido" : "Página no encontrada"}</h1>

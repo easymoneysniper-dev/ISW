@@ -1,6 +1,7 @@
 // Esquemas de validación con Zod para los gastos de una transmisión.
 // Lo usa routes/gasto.routes.js a través de validate.middleware.js.
 const { z } = require("zod");
+const { fechaQueExiste } = require("./fecha.schema");
 
 const CATEGORIAS = ["MOVILIZACION", "PEAJE", "ALIMENTACION", "OTRO"];
 
@@ -27,8 +28,7 @@ const crearGastoSchema = z
       .number()
       .int("El monto va en pesos, sin decimales")
       .positive("El monto debe ser mayor a 0"),
-    fecha: z.coerce
-      .date({ message: "La fecha no es válida" })
+    fecha: fechaQueExiste("La fecha no es válida")
       .refine((fecha) => fecha <= new Date(), { message: "La fecha del gasto no puede ser futura" }),
     observacion: textoOpcional(300, "La observación"),
     origen: textoOpcional(250, "El origen"),

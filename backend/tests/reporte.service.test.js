@@ -1,4 +1,4 @@
-// Pruebas de la rentabilidad por transmisión sin base de datos.
+// Pruebas de la rentabilidad por transmisión y del resumen mensual sin base de datos.
 // Usan un doble de Prisma: un objeto falso que reemplaza a src/config/prisma.js.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -69,4 +69,94 @@ test("rentabilidad: resta las comisiones liquidadas y las pérdidas de equipos",
   assert.equal(resultado.perdidasEquipos, 45000);
   // 300000 - 45000 comisiones - 10000 gastos - 45000 pérdidas
   assert.equal(resultado.rentabilidad, 200000);
+});
+
+test("resumen mensual: solo cuenta lo de noviembre aunque haya movimientos el 31-10 y el 01-12", async () => {
+  const dia = (texto) => new Date(`${texto}T00:00:00.000Z`);
+  const enRango = (fecha, rango) => Boolean(fecha) && fecha >= rango.gte && fecha < rango.lt;
+  const sumar = (lista, campo) => lista.reduce((total, registro) => total + registro[campo], 0);
+
+  const pagos = [
+    { fecha: dia("2026-10-31"), monto: 100000, retenido: false },
+    { fecha: dia("2026-11-01"), monto: 250000, retenido: false },
+    { fecha: dia("2026-11-30"), monto: 40000, retenido: true },
+    { fecha: dia("2026-12-01"), monto: 70000, retenido: false },
+  ];
+  const devoluciones = [
+    { fecha: dia("2026-10-31"), monto: 30000 },
+    { fecha: dia("2026-11-01"), monto: 20000 },
+  ];
+  const aportes = [
+    { estado: "CUMPLIDO", fechaRecepcion: dia("2026-10-31"), valorPesos: 60000 },
+    { estado: "CUMPLIDO", fechaRecepcion: dia("2026-11-01"), valorPesos: 80000 },
+    { estado: "COMPROMETIDO", fechaRecepcion: null, valorPesos: 90000 },
+  ];
+  const gastos = [
+    { fecha: dia("2026-10-31"), monto: 5000 },
+    { fecha: dia("2026-11-01"), monto: 12000 },
+  ];
+  const costosFijos = [
+    { anio: 2026, mes: 10, nombre: "Arriendo", monto: 150000 },
+    { anio: 2026, mes: 11, nombre: "Arriendo", monto: 150000 },
+  ];
+  const asignaciones = [
+    { fechaLiquidacion: dia("2026-10-31"), porcentajeComision: 10, transmision: { precioCotizado: 300000 } },
+    { fechaLiquidacion: dia("2026-11-01"), porcentajeComision: 5, transmision: { precioCotizado: 200000 } },
+  ];
+  const incidentes = [
+    { tipo: "PERDIDA", fecha: dia("2026-10-31"), salida: { equipo: { precioCompra: 45000 } } },
+    { tipo: "ROBO", fecha: dia("2026-11-01"), salida: { equipo: { precioCompra: 25000 } } },
+    { tipo: "DANO", fecha: dia("2026-11-02"), salida: { equipo: { precioCompra: 9000 } } },
+  ];
+  const equipos = [
+    { fechaCompra: dia("2026-10-31"), precioCompra: 500000 },
+    { fechaCompra: dia("2026-11-01"), precioCompra: 120000 },
+  ];
+
+  // Cada consulta filtra por la fecha que pide el service, como lo haría la base de datos.
+  prisma.pago.aggregate = async ({ where }) => {
+    let lista = pagos.filter((pago) => enRango(pago.fecha, where.fecha));
+    if (where.transmision) lista = lista.filter((pago) => pago.retenido);
+    return { _sum: { monto: sumar(lista, "monto") } };
+  };
+  prisma.devolucion.aggregate = async ({ where }) => ({
+    _sum: { monto: sumar(devoluciones.filter((d) => enRango(d.fecha, where.fecha)), "monto") },
+  });
+  prisma.aporte.aggregate = async ({ where }) => ({
+    _sum: {
+      valorPesos: sumar(
+        aportes.filter((a) => a.estado === where.estado && enRango(a.fechaRecepcion, where.fechaRecepcion)),
+        "valorPesos"
+      ),
+    },
+  });
+  prisma.gasto.aggregate = async ({ where }) => ({
+    _sum: { monto: sumar(gastos.filter((g) => enRango(g.fecha, where.fecha)), "monto") },
+  });
+  prisma.costoFijo = {
+    findMany: async ({ where }) => costosFijos.filter((c) => c.anio === where.anio && c.mes === where.mes),
+  };
+  prisma.asignacion.findMany = async ({ where }) =>
+    asignaciones.filter((a) => enRango(a.fechaLiquidacion, where.fechaLiquidacion));
+  prisma.incidente.findMany = async ({ where }) =>
+    incidentes.filter((i) => where.tipo.in.includes(i.tipo) && enRango(i.fecha, where.fecha));
+  prisma.equipo.aggregate = async ({ where }) => ({
+    _sum: { precioCompra: sumar(equipos.filter((e) => enRango(e.fechaCompra, where.fechaCompra)), "precioCompra") },
+  });
+  prisma.transmision.findMany = async () => [];
+
+  const resumen = await reporteService.resumenMensual(2026, 11);
+
+  // Pagos: 250000 (01-11) + 40000 (30-11) = 290000. Devoluciones: 20000. Ingresos: 290000 - 20000 = 270000.
+  assert.deepEqual(resumen.ingresos, { pagos: 290000, adelantosRetenidos: 40000, devoluciones: 20000, total: 270000 });
+  assert.equal(resumen.aportesCumplidos, 80000);
+  assert.equal(resumen.comisiones, 10000); // 5 % de 200000
+  assert.equal(resumen.gastos, 12000);
+  assert.equal(resumen.perdidasEquipos, 25000); // el daño no cuenta como pérdida
+  // 270000 + 80000 - 10000 - 12000 - 25000
+  assert.equal(resumen.rentabilidadTransmisiones, 303000);
+  assert.equal(resumen.comprasEquipos, 120000);
+  assert.equal(resumen.costosFijos, 150000);
+  // 303000 - 120000 compras - 150000 costos fijos
+  assert.equal(resumen.resultadoNeto, 33000);
 });
