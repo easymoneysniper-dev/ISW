@@ -12,7 +12,6 @@ Proyecto del curso Ingeniería de Software, Grupo 3.
 | Cristóbal Bravo | Personal |
 | Alexis Arévalo | Inventario y kits |
 |Gabriel Ascencio | Transmisiones y clientes |
-Inventario y kits, y Transmisiones y clientes, quedaron a cargo de los dos.
 
 ## Módulos y roles
 
